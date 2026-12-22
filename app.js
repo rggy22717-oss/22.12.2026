@@ -1,0 +1,1 @@
+document.querySelectorAll('.checklist input').forEach(box=>box.addEventListener('change',()=>{const all=[...document.querySelectorAll('.checklist input')];const done=all.filter(x=>x.checked).length;document.querySelector('#progress').textContent='Выполнено: '+done+' из '+all.length;}));
