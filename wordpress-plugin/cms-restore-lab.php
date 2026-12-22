@@ -72,7 +72,7 @@ final class CMS_Restore_Lab {
             $parent = dirname($destination);
             if (!wp_mkdir_p($parent)) { $zip->close(); return new WP_Error('mkdir', 'Не удалось создать вложенный каталог.'); }
             $realParent = realpath($parent);
-            if ($realParent === false || strpos($realParent, $realTarget) !== 0) { $zip->close(); return new WP_Error('escape', 'Путь извлечения выходит за пределы каталога.'); }
+            if ($realParent === false || strpos($realParent, $realTarget . DIRECTORY_SEPARATOR) !== 0) { $zip->close(); return new WP_Error('escape', 'Путь извлечения выходит за пределы каталога.'); }
             $index = $zip->locateName($entry);
             if ($index === false) continue;
             if (substr($entry, -1) === '/') continue;
